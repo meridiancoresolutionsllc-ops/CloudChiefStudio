@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vale Advisory — Executive Strategy & Leadership Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0e0c09;
+  --surface:#16140f;
+  --surface2:#1e1b14;
+  --gold:#c9a84c;
+  --gold-light:#e0c070;
+  --warm:#faf5ec;
+  --text:#8a8070;
+  --text-bright:#d4c9b4;
+  --border:rgba(201,168,76,.1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:400;overflow-x:hidden}
+
+/* BACK */
+.back-btn{position:fixed;top:24px;left:24px;z-index:999;display:flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(201,168,76,.2);padding:10px 18px;backdrop-filter:blur(12px);background:rgba(14,12,9,.7);transition:.3s}
+.back-btn:hover{background:rgba(201,168,76,.06);border-color:var(--gold)}
+
+/* NAV */
+nav{position:fixed;top:0;right:0;left:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:28px 64px;transition:.4s}
+nav.scrolled{background:rgba(14,12,9,.92);backdrop-filter:blur(20px);padding:18px 64px;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Lora',serif;font-size:22px;color:var(--warm);text-decoration:none;letter-spacing:.04em}
+.nav-logo small{font-family:'Outfit',sans-serif;font-size:10px;letter-spacing:.2em;color:rgba(201,168,76,.5);text-transform:uppercase;display:block;margin-top:1px}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{color:var(--text);font-size:13px;letter-spacing:.04em;text-decoration:none;transition:.3s}
+.nav-links a:hover{color:var(--text-bright)}
+.nav-cta{border:1px solid rgba(201,168,76,.35);color:var(--gold);padding:11px 24px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:.3s}
+.nav-cta:hover{background:rgba(201,168,76,.08);border-color:var(--gold)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:120px 64px 80px;gap:80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-10%;top:0;bottom:0;width:50%;background:linear-gradient(180deg,rgba(201,168,76,.03) 0%,transparent 100%);pointer-events:none}
+.hero-content{}
+.hero-label{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:rgba(201,168,76,.5);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.hero-label::before{content:'';width:32px;height:1px;background:var(--gold);opacity:.4}
+.hero h1{font-family:'Lora',serif;font-size:clamp(40px,5vw,64px);color:var(--warm);line-height:1.1;margin-bottom:28px;font-weight:400}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:16px;line-height:1.8;color:var(--text);max-width:440px;margin-bottom:44px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.btn-gold{background:var(--gold);color:var(--bg);padding:16px 36px;font-size:13px;font-weight:600;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:.3s;font-family:'Outfit',sans-serif}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px)}
+.btn-ghost{border:1px solid rgba(201,168,76,.25);color:var(--text-bright);padding:14px 36px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:.3s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-credentials{display:flex;flex-direction:column;gap:10px}
+.cred{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text)}
+.cred-icon{color:var(--gold);font-size:14px}
+
+/* PORTRAIT */
+.hero-portrait{position:relative}
+.portrait-frame{width:100%;aspect-ratio:3/4;background:linear-gradient(160deg,var(--surface2) 0%,var(--bg) 100%);position:relative;overflow:hidden}
+.portrait-frame::before{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(180deg,transparent,rgba(14,12,9,.8))}
+.portrait-outline{position:absolute;top:-12px;right:-12px;bottom:12px;left:12px;border:1px solid rgba(201,168,76,.15);pointer-events:none}
+.portrait-tag{position:absolute;bottom:24px;left:24px;right:24px}
+.portrait-tag h3{font-family:'Lora',serif;font-size:22px;color:var(--warm);margin-bottom:4px}
+.portrait-tag p{font-size:12px;color:rgba(201,168,76,.6);letter-spacing:.1em;text-transform:uppercase}
+.portrait-badge{position:absolute;top:24px;right:-12px;background:var(--surface);border:1px solid var(--border);padding:14px 20px;text-align:center;min-width:110px}
+.portrait-badge .big{font-family:'Lora',serif;font-size:32px;color:var(--gold);line-height:1;display:block}
+.portrait-badge .small{font-size:10px;color:var(--text);letter-spacing:.08em;display:block;margin-top:4px}
+
+/* MARQUEE */
+.marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;overflow:hidden;position:relative}
+.marquee-track{display:flex;gap:60px;animation:marquee 30s linear infinite;width:max-content}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,168,76,.3);white-space:nowrap;display:flex;align-items:center;gap:20px}
+.marquee-dot{width:4px;height:4px;border-radius:50%;background:rgba(201,168,76,.2);flex-shrink:0}
+
+/* ABOUT */
+.about{padding:100px 64px;background:var(--surface)}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:flex-start}
+.about-sidebar{}
+.section-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,168,76,.5);margin-bottom:16px;display:block}
+.about-sidebar h2{font-family:'Lora',serif;font-size:clamp(28px,3vw,40px);color:var(--warm);line-height:1.2;font-weight:400}
+.about-sidebar h2 em{font-style:italic;color:var(--gold)}
+.about-sidebar .divider{width:48px;height:1px;background:rgba(201,168,76,.3);margin:28px 0}
+.about-body p{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:20px}
+.about-body p strong{color:var(--text-bright);font-weight:500}
+.about-feats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;padding-top:40px;border-top:1px solid var(--border)}
+.about-feat h4{font-family:'Lora',serif;font-size:17px;color:var(--warm);margin-bottom:8px;font-weight:400}
+.about-feat p{font-size:13px;color:var(--text);line-height:1.7}
+
+/* SERVICES */
+.services{padding:100px 64px}
+.services-inner{max-width:1100px;margin:0 auto}
+.services-header{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px}
+.services-header div:first-child{}
+.services-header h2{font-family:'Lora',serif;font-size:clamp(32px,4vw,48px);color:var(--warm);line-height:1.15;font-weight:400;margin-top:12px}
+.services-header h2 em{font-style:italic;color:var(--gold)}
+.services-header p{max-width:360px;font-size:14px;color:var(--text);line-height:1.8}
+.services-list{display:flex;flex-direction:column;gap:1px;background:var(--border)}
+.service-row{background:var(--bg);padding:40px 48px;display:grid;grid-template-columns:80px 1fr 1fr auto;gap:32px;align-items:center;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.service-row::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:.4s}
+.service-row:hover{background:var(--surface);padding-left:56px}
+.service-row:hover::after{transform:scaleY(1)}
+.service-num{font-family:'Lora',serif;font-size:36px;color:rgba(201,168,76,.15);font-style:italic}
+.service-name{font-family:'Lora',serif;font-size:22px;color:var(--warm);font-weight:400}
+.service-desc{font-size:13px;color:var(--text);line-height:1.7}
+.service-arrow{color:rgba(201,168,76,.3);font-size:20px;transition:.3s}
+.service-row:hover .service-arrow{color:var(--gold);transform:translateX(4px)}
+
+/* CLIENTS */
+.clients{padding:80px 64px;background:var(--surface);text-align:center}
+.clients-inner{max-width:1100px;margin:0 auto}
+.clients h3{font-family:'Lora',serif;font-size:20px;color:var(--warm);font-weight:400;margin:16px 0 48px}
+.clients-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.client-logo{border:1px solid var(--border);padding:14px 28px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(201,168,76,.25);transition:.3s}
+.client-logo:hover{color:rgba(201,168,76,.6);border-color:rgba(201,168,76,.25)}
+
+/* CASE STUDIES */
+.cases{padding:100px 64px}
+.cases-inner{max-width:1100px;margin:0 auto}
+.cases-header{margin-bottom:64px;text-align:center}
+.cases-header h2{font-family:'Lora',serif;font-size:clamp(32px,4vw,48px);color:var(--warm);font-weight:400;margin:12px 0}
+.cases-header h2 em{font-style:italic;color:var(--gold)}
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.case-card{border:1px solid var(--border);padding:36px;transition:.3s;position:relative}
+.case-card:hover{border-color:rgba(201,168,76,.25);background:rgba(201,168,76,.02)}
+.case-industry{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,168,76,.4);margin-bottom:16px}
+.case-title{font-family:'Lora',serif;font-size:22px;color:var(--warm);font-weight:400;line-height:1.3;margin-bottom:14px}
+.case-desc{font-size:13px;color:var(--text);line-height:1.8;margin-bottom:24px}
+.case-result{padding:16px;background:rgba(201,168,76,.04);border-left:2px solid rgba(201,168,76,.3)}
+.case-result-num{font-family:'Lora',serif;font-size:32px;color:var(--gold);line-height:1}
+.case-result-label{font-size:11px;color:var(--text);margin-top:4px}
+
+/* TESTIMONIALS */
+.testimonials{padding:100px 64px;background:var(--surface)}
+.test-inner{max-width:1100px;margin:0 auto}
+.test-header{margin-bottom:64px;text-align:center}
+.test-header h2{font-family:'Lora',serif;font-size:clamp(32px,4vw,48px);color:var(--warm);font-weight:400;margin:12px 0}
+.test-header h2 em{font-style:italic;color:var(--gold)}
+.test-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.test-card{padding:40px;border:1px solid var(--border);transition:.3s}
+.test-card:hover{border-color:rgba(201,168,76,.2);background:rgba(201,168,76,.02)}
+.test-mark{font-family:'Lora',serif;font-size:48px;color:rgba(201,168,76,.15);line-height:.8;margin-bottom:16px}
+.test-text{font-family:'Lora',serif;font-size:16px;line-height:1.75;color:var(--text-bright);font-style:italic;margin-bottom:28px}
+.test-divider{width:32px;height:1px;background:rgba(201,168,76,.25);margin-bottom:20px}
+.test-author{font-size:13px;color:var(--text);font-weight:500}
+.test-author strong{display:block;color:var(--warm);margin-bottom:2px;font-weight:600;font-family:'Lora',serif;font-style:italic}
+
+/* CTA */
+.cta-section{padding:100px 64px;background:var(--bg);text-align:center;position:relative;overflow:hidden}
+.cta-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:400px;background:radial-gradient(ellipse,rgba(201,168,76,.05),transparent 70%);pointer-events:none}
+.cta-inner{position:relative;max-width:680px;margin:0 auto}
+.cta-inner .section-label{margin-bottom:20px}
+.cta-inner h2{font-family:'Lora',serif;font-size:clamp(36px,5vw,64px);color:var(--warm);font-weight:400;line-height:1.1;margin-bottom:20px}
+.cta-inner h2 em{font-style:italic;color:var(--gold)}
+.cta-inner p{font-size:15px;color:var(--text);line-height:1.8;margin-bottom:44px;max-width:520px;margin-left:auto;margin-right:auto}
+.cta-options{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.cta-card{border:1px solid var(--border);padding:32px 28px;min-width:200px;text-align:left;transition:.3s;text-decoration:none;display:block}
+.cta-card:hover{border-color:rgba(201,168,76,.35);background:rgba(201,168,76,.03)}
+.cta-card-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(201,168,76,.4);margin-bottom:10px}
+.cta-card-title{font-family:'Lora',serif;font-size:20px;color:var(--warm);margin-bottom:8px;font-weight:400}
+.cta-card-desc{font-size:12px;color:var(--text);line-height:1.7}
+.cta-card-arrow{display:block;margin-top:16px;font-size:18px;color:rgba(201,168,76,.3);transition:.3s}
+.cta-card:hover .cta-card-arrow{color:var(--gold);transform:translateX(4px)}
+.cta-note{font-size:12px;color:rgba(138,128,112,.4)}
+
+/* FOOTER */
+footer{padding:60px 64px;border-top:1px solid var(--border)}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap}
+.footer-left{}
+.footer-logo{font-family:'Lora',serif;font-size:26px;color:var(--warm);text-decoration:none;display:block;margin-bottom:4px}
+.footer-tagline{font-size:11px;color:rgba(201,168,76,.35);letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px}
+.footer-contact a{display:block;font-size:13px;color:var(--text);text-decoration:none;transition:.3s;margin-bottom:6px}
+.footer-contact a:hover{color:var(--gold)}
+.footer-right{display:flex;gap:60px;flex-wrap:wrap}
+.footer-col h4{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:rgba(201,168,76,.3);margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col a{font-size:13px;color:var(--text);text-decoration:none;transition:.3s}
+.footer-col a:hover{color:var(--warm)}
+.footer-bottom{max-width:1100px;margin:40px auto 0;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:12px;color:rgba(138,128,112,.3);flex-wrap:wrap;gap:12px}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:20px 24px}
+  nav.scrolled{padding:14px 24px}
+  .nav-links,.nav-cta{display:none}
+  .hero{grid-template-columns:1fr;padding:100px 24px 60px;gap:40px}
+  .hero-portrait{display:none}
+  .about-inner{grid-template-columns:1fr;gap:40px}
+  .services-header{flex-direction:column;align-items:flex-start}
+  .service-row{grid-template-columns:60px 1fr;gap:16px}
+  .service-desc,.service-arrow{display:none}
+  .cases-grid,.test-grid{grid-template-columns:1fr}
+  .footer-right{gap:32px}
+}
+@media(max-width:600px){
+  .about-feats{grid-template-columns:1fr}
+  .cta-options{flex-direction:column}
+  .cta-card{width:100%}
+}
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-btn">← Cloud Chief</a>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    Vale Advisory
+    <small>Executive Strategy</small>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#cases">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Work Together</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">Strategic Leadership Advisor</div>
+    <h1>Where strategy<br>meets <em>courageous</em><br>leadership</h1>
+    <p class="hero-sub">I partner with founders, executives, and leadership teams to navigate complexity, build high-performance organizations, and scale with purpose.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-gold">Start a Conversation</a>
+      <a href="#cases" class="btn-ghost">View My Work</a>
+    </div>
+    <div class="hero-credentials">
+      <div class="cred"><span class="cred-icon">◈</span> 15+ years advising Fortune 500 & high-growth startups</div>
+      <div class="cred"><span class="cred-icon">◈</span> Former VP Strategy, McKinsey & Co.</div>
+      <div class="cred"><span class="cred-icon">◈</span> Keynote speaker at 60+ global leadership forums</div>
+    </div>
+  </div>
+  <div class="hero-portrait">
+    <div class="portrait-frame">
+      <div class="portrait-outline"></div>
+      <div class="portrait-tag">
+        <h3>Margaux Vale</h3>
+        <p>Founder & Principal Advisor</p>
+      </div>
+    </div>
+    <div class="portrait-badge">
+      <span class="big">94</span>
+      <span class="small">Clients<br>advised</span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-sidebar reveal">
+      <span class="section-label">About</span>
+      <h2>Strategy is only<br>as good as the<br><em>people</em> executing it</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-body reveal">
+      <p>I started Vale Advisory after 12 years in management consulting and a tenure as VP of Corporate Strategy at a global technology firm. I saw too many brilliant strategies fail — not because the ideas were wrong, but because the organizations executing them weren't ready.</p>
+      <p><strong>My work sits at the intersection of strategic clarity and human leadership.</strong> I help senior leaders define where they're going, align their teams around what matters, and build the organizational capacity to get there.</p>
+      <p>My clients range from Series B startups finding their strategic identity, to multi-national corporations navigating industry disruption, to individual executives preparing for the next chapter of their careers. What they share is a readiness to do the harder work — to question assumptions, challenge structures, and lead through ambiguity.</p>
+      <div class="about-feats">
+        <div class="about-feat">
+          <h4>Strategic Advisory</h4>
+          <p>Long-term advisory partnerships with executive teams and boards navigating transformation or growth.</p>
+        </div>
+        <div class="about-feat">
+          <h4>Executive Coaching</h4>
+          <p>One-on-one coaching for C-suite leaders and high-potential executives preparing for broader roles.</p>
+        </div>
+        <div class="about-feat">
+          <h4>Organizational Design</h4>
+          <p>Structural and cultural transformation for organizations scaling rapidly or recovering from misalignment.</p>
+        </div>
+        <div class="about-feat">
+          <h4>Facilitated Offsites</h4>
+          <p>High-stakes leadership retreats and strategy sessions that produce decisions, not just discussion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="services-header reveal">
+      <div>
+        <span class="section-label">Engagements</span>
+        <h2>How we<br>work <em>together</em></h2>
+      </div>
+      <p>Every engagement is tailored to your situation and goals. Most partnerships begin with a 90-minute discovery conversation.</p>
+    </div>
+    <div class="services-list reveal">
+      <div class="service-row">
+        <div class="service-num">01</div>
+        <div>
+          <div class="service-name">Strategic Advisory Retainer</div>
+        </div>
+        <div class="service-desc">Ongoing monthly partnership providing strategic counsel, decision support, and accountability for executive teams navigating growth or transition.</div>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">02</div>
+        <div>
+          <div class="service-name">Executive Coaching</div>
+        </div>
+        <div class="service-desc">Structured 6 or 12-month coaching engagement for senior leaders seeking to develop their leadership capacity and strategic influence.</div>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">03</div>
+        <div>
+          <div class="service-name">Strategy Sprint</div>
+        </div>
+        <div class="service-desc">Intensive 4–8 week engagement to define or refine organizational strategy, align leadership, and build a clear execution roadmap.</div>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">04</div>
+        <div>
+          <div class="service-name">Leadership Offsites</div>
+        </div>
+        <div class="service-desc">Facilitated strategy and alignment sessions for leadership teams — designed to produce decisions, resolve conflict, and build cohesion.</div>
+        <div class="service-arrow">→</div>
+      </div>
+      <div class="service-row">
+        <div class="service-num">05</div>
+        <div>
+          <div class="service-name">Keynotes & Speaking</div>
+        </div>
+        <div class="service-desc">Custom keynote talks on strategy, leadership, organizational resilience, and navigating uncertainty — for conferences, boards, and company summits.</div>
+        <div class="service-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="clients reveal">
+  <div class="clients-inner">
+    <span class="section-label">Past & Present Clients</span>
+    <h3>Organizations I've worked with</h3>
+    <div class="clients-logos">
+      <div class="client-logo">Pinnacle Health</div>
+      <div class="client-logo">Meridian Capital</div>
+      <div class="client-logo">Okafor Partners</div>
+      <div class="client-logo">Lumen Ventures</div>
+      <div class="client-logo">Tidal Systems</div>
+      <div class="client-logo">Cortex AI</div>
+      <div class="client-logo">Vantage Group</div>
+      <div class="client-logo">Orion Brands</div>
+    </div>
+  </div>
+</div>
+
+<section class="cases" id="cases">
+  <div class="cases-inner">
+    <div class="cases-header reveal">
+      <span class="section-label">Selected Work</span>
+      <h2>Where strategy<br>became <em>outcome</em></h2>
+    </div>
+    <div class="cases-grid reveal">
+      <div class="case-card">
+        <div class="case-industry">FinTech · Series C</div>
+        <div class="case-title">From product-led chaos to market clarity</div>
+        <p class="case-desc">A 120-person fintech was growing fast but losing strategic focus. I facilitated a 6-week strategy sprint that realigned leadership, pruned the product portfolio, and defined a clear market position.</p>
+        <div class="case-result">
+          <div class="case-result-num">3×</div>
+          <div class="case-result-label">Revenue growth within 18 months of refocus</div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-industry">Healthcare · Enterprise</div>
+        <div class="case-title">Rebuilding trust after a leadership crisis</div>
+        <p class="case-desc">Following a CEO transition, a regional health system engaged me for organizational redesign and leadership coaching across 14 senior leaders to restore cohesion and direction.</p>
+        <div class="case-result">
+          <div class="case-result-num">91%</div>
+          <div class="case-result-label">Leadership alignment score after 12-month engagement</div>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-industry">SaaS · Scale-Up</div>
+        <div class="case-title">Preparing a founder for the next stage</div>
+        <p class="case-desc">A founder-CEO preparing for a $60M raise needed to evolve from operator to strategic leader. Over 9 months of executive coaching, we transformed how she led, communicated, and delegated.</p>
+        <div class="case-result">
+          <div class="case-result-num">$60M</div>
+          <div class="case-result-label">Series B raised at 2× original target valuation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="test-inner">
+    <div class="test-header reveal">
+      <span class="section-label">Client Perspectives</span>
+      <h2>What leaders <em>say</em></h2>
+    </div>
+    <div class="test-grid reveal">
+      <div class="test-card">
+        <div class="test-mark">❝</div>
+        <p class="test-text">Margaux has a rare ability to hold both the big picture and the human complexity simultaneously. She helped our leadership team move from chronic misalignment to a state of genuine strategic clarity I didn't think was possible in the timeline we had.</p>
+        <div class="test-divider"></div>
+        <div class="test-author">
+          <strong>James Osei-Bonsu</strong>
+          CEO, Tidal Systems · London
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-mark">❝</div>
+        <p class="test-text">Working with Margaux changed the way I lead. She asks the questions that make you realize you already know the answer — you've just been afraid to say it out loud. Our organization is fundamentally different because of her work.</p>
+        <div class="test-divider"></div>
+        <div class="test-author">
+          <strong>Dr. Sofia Reinholt</strong>
+          Chief Medical Officer, Pinnacle Health · Chicago
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-mark">❝</div>
+        <p class="test-text">We hired Margaux thinking we had a strategy problem. She diagnosed it as a leadership problem — and she was right. Two years later, we have the strategy, the culture, and the team to execute it. The ROI is impossible to overstate.</p>
+        <div class="test-divider"></div>
+        <div class="test-author">
+          <strong>Adrian Walsh</strong>
+          Partner, Meridian Capital · New York
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-mark">❝</div>
+        <p class="test-text">The offsite Margaux facilitated was the most productive two days I've spent in 20 years of business. She cut through politics, brought out our real disagreements, and helped us leave with decisions we all believed in.</p>
+        <div class="test-divider"></div>
+        <div class="test-author">
+          <strong>Yuki Tanaka</strong>
+          President, Orion Brands APAC · Singapore
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="cta-bg"></div>
+  <div class="cta-inner reveal">
+    <span class="section-label">Work Together</span>
+    <h2>Ready to work<br>on what <em>matters?</em></h2>
+    <p>Most engagements begin with a 90-minute conversation — no agenda, no pitch. Just an honest exploration of what you're facing and whether working together makes sense.</p>
+    <div class="cta-options">
+      <a href="#" class="cta-card">
+        <div class="cta-card-label">Individual</div>
+        <div class="cta-card-title">Executive Coaching Inquiry</div>
+        <p class="cta-card-desc">For senior leaders and executives seeking a coaching partnership.</p>
+        <span class="cta-card-arrow">→</span>
+      </a>
+      <a href="#" class="cta-card">
+        <div class="cta-card-label">Organizations</div>
+        <div class="cta-card-title">Advisory Engagement Inquiry</div>
+        <p class="cta-card-desc">For teams, leadership groups, and companies seeking strategic support.</p>
+        <span class="cta-card-arrow">→</span>
+      </a>
+      <a href="#" class="cta-card">
+        <div class="cta-card-label">Events</div>
+        <div class="cta-card-title">Speaking & Keynotes</div>
+        <p class="cta-card-desc">For conference organizers and event producers seeking a speaker.</p>
+        <span class="cta-card-arrow">→</span>
+      </a>
+    </div>
+    <div class="cta-note">All initial conversations are confidential and carry no obligation</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <a href="#" class="footer-logo">Vale Advisory</a>
+      <div class="footer-tagline">Executive Strategy & Leadership</div>
+      <div class="footer-contact">
+        <a href="#">hello@valeadvisory.com</a>
+        <a href="#">+1 (212) 555-0194</a>
+        <a href="#">New York · London · Remote</a>
+      </div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Strategic Advisory</a></li>
+          <li><a href="#">Executive Coaching</a></li>
+          <li><a href="#">Strategy Sprints</a></li>
+          <li><a href="#">Offsites</a></li>
+          <li><a href="#">Speaking</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Margaux Vale</a></li>
+          <li><a href="#">Selected Work</a></li>
+          <li><a href="#">Writing</a></li>
+          <li><a href="#">Media</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Vale Advisory LLC. All rights reserved.</span>
+    <span>Privacy · Terms</span>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60));
+const obs=new IntersectionObserver(e=>e.forEach(i=>i.isIntersecting&&i.target.classList.add('on')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Marquee
+const items=['Executive Strategy','Leadership Development','Organizational Design','Strategy Facilitation','Executive Coaching','Board Advisory','Keynote Speaking','Culture Transformation'];
+const track=document.getElementById('marquee');
+[...items,...items].forEach(t=>{
+  const el=document.createElement('div');
+  el.className='marquee-item';
+  el.innerHTML=t+'<div class="marquee-dot"></div>';
+  track.appendChild(el);
+});
+</script>
+</body>
+</html>
